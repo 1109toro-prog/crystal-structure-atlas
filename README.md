@@ -21,4 +21,4 @@ NaCl, CsCl, CaF₂ (fluorite), Li₂O (antifluorite), CdCl₂ / CdI₂, Spinel A
 I made this while studying crystallography, to keep the reasoning for each structure in one place instead of across scattered notes.
 
 ## Notes
-Built with help from Claude (Anthropic). MIT License.
+Built with help from Grok . MIT License.
