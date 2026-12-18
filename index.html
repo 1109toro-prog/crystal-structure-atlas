@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晶體結構圖鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style id="css">
+/* VOICE: calm study notebook, precise like a mineral catalogue
+   IDEA: a specimen drawer: each structure is a labelled specimen card
+   PICTURE: a large rotating unit cell, contact direction drawn in amber
+   COLOUR and TYPE: white ground, deep slate ink, coral anions, teal/violet cations; Noto Serif TC titles, Noto Sans TC body
+   LAYOUT: chips row, then viewer left + specimen label right, then calculator, exam table, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--panel:light-dark(#f3f5f7,#182029);--ink:light-dark(#14202b,#e8edf2);--mute:light-dark(#5a6772,#9aa7b2);--line:light-dark(#d9dfe4,#2b3640);--an:#D85A30;--c1:#1D9E75;--c2:#7F77DD;--amb:#E8A11A;--acc:light-dark(#0f5e7a,#6cc3e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:18px}
+.sub{color:var(--mute);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.add{border-style:dashed;color:var(--acc);border-color:var(--acc)}
+.chip small{opacity:.7;margin-left:4px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:20px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:420px;background:var(--panel);border-radius:14px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.figbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--mute);margin-top:10px}
+.figbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.lg{display:inline-flex;gap:6px;align-items:center}.dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+.label{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0}
+.fact{background:var(--panel);border-radius:10px;padding:10px 12px}.fact b{display:block;font-size:13px;color:var(--mute);font-weight:500}.fact span{font-size:17px;font-weight:500}
+.label ol,.label ul{padding-left:1.3em;margin:6px 0 12px}.label li{margin:3px 0}
+.warn{background:light-dark(#fdf1e4,#2a2016);border-radius:10px;padding:10px 14px;font-size:15px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.inp label{font-size:13px;color:var(--mute);display:block}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+textarea{min-height:96px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.out{display:grid;gap:8px}.res{background:var(--panel);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.res b{font-size:clamp(22px,3vw,30px);font-weight:500;white-space:nowrap}.res span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+.btn{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.dng{color:#c0392b;border-color:#c0392b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:#c0392b;font-size:14px;min-height:1.2em}
+.status{font-size:14px;color:var(--mute)}
+.form{border:1px dashed var(--acc);border-radius:14px;padding:20px 22px;margin-top:18px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fg label{font-size:13px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#rot{display:none}}
+</style></head><body><div id="app"></div><script id="data" type="application/json">{"custom":[],"notes":{}}</script><script id="main">
+{
+const S3=Math.sqrt(3),S2=Math.SQRT2;
+const FCC4=[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]],OCT4=[[.5,0,0],[0,.5,0],[0,0,.5],[.5,.5,.5]],T8=[];
+for(const x of[.25,.75])for(const y of[.25,.75])for(const z of[.25,.75])T8.push([x,y,z]);
+const at=(s,L)=>L.map(p=>[s,...p]);
+const m1=v=>((v%1)+1)%1;
+const spO=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)if((i+j+k)%2===0)spO.push([m1((3+2*i)/8),m1((3+2*j)/8),m1((3+2*k)/8)]);
+const tr=(B)=>{const o=[];B.forEach(b=>FCC4.forEach(t=>o.push([m1(b[0]+t[0]),m1(b[1]+t[1]),m1(b[2]+t[2])])));return o};
+const spA=tr([[0,0,0],[.25,.25,.25]]),spB=tr([[.625,.625,.625],[.625,.875,.875],[.875,.625,.875],[.875,.875,.625]]);
+const CALC={
+ edge:{n:'NaCl 型：沿晶胞邊',inp:[['r','r 陽離子 (Å)'],['R','R 陰離子 (Å)']],a:v=>[['a = 2(r+R)',2*(v.r+v.R)]]},
+ bd:{n:'CsCl 型：沿體對角線',inp:[['r','r 陽離子 (Å)'],['R','R 陰離子 (Å)']],a:v=>[['a = 2(r+R)/√3',2*(v.r+v.R)/S3]]},
+ sub:{n:'螢石／反螢石：沿小立方體體對角線',inp:[['r','r 陽離子 (Å)'],['R','R 陰離子 (Å)']],a:v=>[['a = 4(r+R)/√3',4*(v.r+v.R)/S3]]},
+ spinel:{n:'尖晶石：四面體位與八面體位各算一次',inp:[['rA','r(A) 四面體位 (Å)'],['rB','r(B) 八面體位 (Å)'],['R','R(O²⁻) (Å)']],a:v=>[['由 T-site：a = 8(rA+R)/√3',8*(v.rA+v.R)/S3],['由 O-site：a = 4(rB+R)',4*(v.rB+v.R)]]},
+ perov:{n:'鈣鈦礦：A–O 沿面對角線，B–O 沿邊',inp:[['rA','r(A) (Å)'],['rB','r(B) (Å)'],['R','r(O²⁻) (Å)']],a:v=>[['由 A–O：a = √2(rA+rO)',S2*(v.rA+v.R)],['由 B–O：a = 2(rB+rO)',2*(v.rB+v.R)]],t:v=>(v.rA+v.R)/(S2*(v.rB+v.R))},
+ none:{n:'不需計算',inp:[],a:()=>[]}};
+const Y=[];
+const B=[
+{id:'nacl',name:'NaCl',pack:'CCP',site:'八面體位 100%',cn:'6',n:4,calc:'edge',def:{r:.72,R:1.40,M:40.30},defN:'MgO（Mg²⁺ 0.72、O²⁻ 1.40）',
+ atoms:[...at('Cl',FCC4),...at('Na',OCT4)],contact:[[[0,0,0],[.5,0,0]]],
+ why:['r/R 在 0.414–0.732 → CN 6，陽離子進八面體位','MX：每個陰離子對應 1 個八面體位 → 全部填滿','陰陽離子沿晶胞邊接觸：a = 2(r+R)','每個晶胞 4 個 MX，n = 4'],
+ trap:'n 是 4 個 MX 單位，不是 8 個離子。',ex:{}},
+{id:'cscl',name:'CsCl',pack:'簡單立方 SC',site:'立方體心 100%',cn:'8',n:1,calc:'bd',def:{r:1.67,R:2.20,M:259.81},defN:'CsI（Cs⁺ 1.67、I⁻ 2.20）',
+ atoms:[['Cl',0,0,0],['Cs',.5,.5,.5]],contact:[[[0,0,0],[.5,.5,.5]]],
+ why:['r/R ≥ 0.732 → CN 8，陽離子進立方體位','陰離子排成簡單立方，陽離子在體心','沿體對角線接觸：√3a/2 = r+R','n = 1'],
+ trap:'堆積要寫「簡單立方」，不能寫 BCC，因為角上和體心是不同離子。',ex:{}},
+{id:'caf2',name:'CaF₂ 螢石',pack:'F⁻ 簡單立方（Ca²⁺ 為 FCC）',site:'立方體心 50%',cn:'Ca 8、F 4',n:4,calc:'sub',def:{r:1.12,R:1.31,M:78.08},defN:'CaF₂（Ca²⁺ 1.12、F⁻ 1.31）',
+ atoms:[...at('Ca',FCC4),...at('F',T8),...at('空',OCT4)],contact:[[[0,0,0],[.25,.25,.25]]],
+ why:['r/R ≥ 0.732 → CN 8','MX₂：陰離子立方體只有一半有陽離子 → 隔一個填一個','也可看成 Ca 做 FCC、F 填滿全部四面體位','沿小立方體（a/2）體對角線接觸：√3a/4 = r+R，n = 4'],
+ trap:'虛線圈是沒填的立方體中心（也是 FCC 的八面體位）。',ex:{}},
+{id:'li2o',name:'Li₂O 反螢石',pack:'CCP',site:'四面體位 100%',cn:'Li 4、O 8',n:4,calc:'sub',def:{r:.54,R:1.40,M:29.8},defN:'Li₂O（Li⁺ 0.54、O²⁻ 1.40）',
+ atoms:[...at('O',FCC4),...at('Li',T8),...at('空',OCT4)],contact:[[[0,0,0],[.25,.25,.25]]],
+ why:['r/R = 0.386 在 0.225–0.414 → CN 4，進四面體位','A₂X：每個陰離子 2 個 T-site → 全部填滿','用 CCP 不用 HCP：HCP 的 T-site 兩兩共面，Li⁺ 太近','沿小立方體體對角線接觸：a = 4(r+R)/√3，n = 4'],
+ trap:'題目半徑不同答案就不同：0.54 Å → 4.48 Å；0.59 Å → 4.60 Å。',ex:{}},
+{id:'cdcl2',name:'CdCl₂ / CdI₂ 型',pack:'HCP（老師答案）',site:'八面體位 50%（隔層填）',cn:'6',n:'—',calc:'none',hex:1,rep:[2,2,1],
+ atoms:[['Cl',1/3,2/3,.25],['Cl',2/3,1/3,.75],['Cd',0,0,0],['空',0,0,.5]],contact:[],
+ why:['MX₂、CN 6：陰離子最密堆積中只填一半八面體位','填法是「一層填、一層空」→ 層狀結構','老師的答案：陰離子 HCP，八面體位隔層填','這一型不用算 a'],
+ trap:'圖中虛線圈那一層是空的八面體位層。',ex:{}},
+{id:'spinel',name:'Spinel AB₂O₄',pack:'CCP（2×2×2 個 FCC）',site:'A：T-site 1/8；B：O-site 1/2',cn:'A 4、B 6',n:8,calc:'spinel',sz:.62,def:{rA:.57,rB:.535,R:1.40,M:142.27},defN:'MgAl₂O₄（Mg²⁺ 0.57、Al³⁺ 0.535）',
+ atoms:[...at('O',spO),...at('Mg',spA),...at('Al',spB)],contact:[[[.25,.25,.25],[.375,.375,.375]],[[.625,.625,.625],[.875,.625,.625]]],
+ why:['32 個 O 做 CCP → 64 個 T-site、32 個 O-site','A 佔 1/8 的 T-site（8 個），B 佔 1/2 的 O-site（16 個）','T-site 到 O：√3a/8；O-site 到 O：a/4 → 兩條 a 公式','和實測 a 比較，判斷晶格由哪個位置決定；n = 8'],
+ trap:'密度分子是 8M。inverse spinel：大的離子進八面體位。',ex:{}},
+{id:'perov',name:'CaTiO₃ 鈣鈦礦',pack:'Ca + O 共同 CCP',site:'Ti：O-site 25%（Ca 佔角落）',cn:'Ca 12、Ti 6',n:1,calc:'perov',def:{rA:1.34,rB:.61,R:1.40,M:135.94},defN:'CaTiO₃（Ca²⁺ 1.34、Ti⁴⁺ 0.61）',
+ atoms:[['Ca',0,0,0],['Ti',.5,.5,.5],['O',.5,.5,0],['O',.5,0,.5],['O',0,.5,.5],['空',.5,0,0],['空',0,.5,0],['空',0,0,.5]],contact:[[[0,0,0],[.5,.5,0]],[[.5,.5,.5],[1,.5,.5]]],
+ why:['大的 A（Ca）和 O 一起做最密堆積','B（Ti）只進周圍全是 O 的體心八面體位 → 佔 1/4','A–O 沿面對角線：a = √2(rA+rO)；B–O 沿邊：a = 2(rB+rO)','容忍因子 t = (rA+rO)/[√2(rB+rO)]，0.8–1 形成鈣鈦礦'],
+ trap:'Ti 的配位數是 6，不是 8；兩個 a 不同代表結構有應力。',ex:{}},
+{id:'mx2oct',name:'CO₂ 型（CCP＋半數八面體位）',pack:'CCP',site:'八面體位 50%',cn:'C 6、O 3',n:2,calc:'edge',def:{r:.7,R:1.4,M:87},defN:'2012 Q7 的 CO₂（C⁴⁺ 0.7、O²⁻ 1.4）',
+ atoms:[...at('O',FCC4),['C',0,0,.5],['C',.5,.5,.5],['空',.5,0,0],['空',0,.5,0]],contact:[[[0,0,0],[0,0,.5]]],
+ why:['r/R = 0.5 → CN 6，進八面體位','MX₂：每個 O 只配 ½ 個 C → 只填一半八面體位','氧骨架同 NaCl：a = 2(r+R)','4 個 O 對應 2 個 C，n = 2'],
+ trap:'圖中是「隔層填」的一種排法；考試寫「O 做 CCP、C 填一半八面體位」即可。',ex:{}}
+];
+let D;try{D=JSON.parse(document.getElementById('data').textContent)}catch(e){D={custom:[],notes:{}}}
+D.custom=D.custom||[];D.notes=D.notes||{};
+const ALL=()=>[...B,...D.custom];
+const AN=new Set(['O','F','Cl','Br','I','S','Se','X']);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+app.innerHTML=`<header class="band" style="padding-bottom:0"><h1>晶體結構圖鑑</h1><p class="sub">常見離子晶體結構整理：看結構、找接觸方向、算 a 與密度。可以自己新增結構、寫筆記。</p><nav class="chips" id="chips"></nav><div id="formbox"></div></header>
+<section class="band main"><div><div class="fig"><canvas id="cv"></canvas></div><div class="figbar"><span id="legend" class="row" style="gap:12px"></span><span style="flex:1"></span><label><input type="checkbox" id="tE" checked style="width:auto;min-height:0">空的洞</label><label><input type="checkbox" id="tC" checked style="width:auto;min-height:0">接觸方向</label><label id="rot"><input type="checkbox" id="tR" checked style="width:auto;min-height:0">自動旋轉</label></div><p class="hint" style="margin:4px 0 0">拖曳可旋轉。琥珀色線＝決定 a 的接觸方向；虛線圈＝沒有填的洞。</p></div>
+<article class="label" id="info"></article></section>
+<section class="band"><h2>計算 a 與理論密度</h2><p class="sub" id="cdef"></p><div class="calc" style="margin-top:14px"><div><div class="inp" id="cin"></div><p class="hint">ρ = nM / (0.6022·a³)，a 用 Å 代入，結果單位是 g/cm³。M 是一個化學式單位的分子量。</p></div><div class="out" id="cout"></div></div></section>
+<section class="band"><h2>我記下的例子</h2><div class="scroll" style="margin-top:12px"><table class="stack" id="ex"></table></div></section>
+<section class="band"><h2>我的筆記</h2><textarea id="note" placeholder="例如：2025 年題目寫 EXPLAIN，要寫完整推理" style="margin-top:12px;min-height:110px;font-family:inherit;font-size:16px"></textarea><div class="row" style="margin-top:10px"><button class="btn pri" id="saveNote">儲存筆記</button><span class="status" id="st"></span></div></section>
+<footer class="band hint">陰離子：珊瑚色；陽離子：綠、紫。座標為晶胞分率座標。</footer>`;
+const $=id=>document.getElementById(id);
+let cur=(location.hash||'').slice(1);if(!ALL().some(s=>s.id===cur))cur='nacl';
+let editing=null,preview=null;
+function colors(s){const m={},cat=[];s.atoms.forEach(a=>{if(a[0]==='空'||m[a[0]])return;if(AN.has(a[0]))m[a[0]]='var(--an)';else{m[a[0]]=cat.length?'var(--c2)':'var(--c1)';cat.push(a[0])}});return m}
+function chips(){$('chips').innerHTML=ALL().map(s=>`<button class="chip${s.id===cur?' on':''}" data-id="${esc(s.id)}">${esc(s.name)}${s.custom?'<small>自訂</small>':''}</button>`).join('')+`<button class="chip add" id="addBtn">＋ 新增結構</button>`;
+ $('chips').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});$('addBtn').onclick=()=>openForm(null)}
+function show(){const s=ALL().find(x=>x.id===cur)||B[0];preview=null;chips();
+ const c=colors(s);$('legend').innerHTML=Object.entries(c).map(([k,v])=>`<span class="lg"><span class="dot" style="background:${v}"></span>${esc(k)}</span>`).join('')+(s.atoms.some(a=>a[0]==='空')?`<span class="lg"><span class="dot" style="border:1.5px dashed var(--mute)"></span>空的洞</span>`:'');
+ const why=(Array.isArray(s.why)?s.why:String(s.why||'').split('\n')).filter(Boolean);
+ $('info').innerHTML=`<h2>${esc(s.name)}</h2><div class="facts"><div class="fact"><b>陰離子堆積</b><span>${esc(s.pack)}</span></div><div class="fact"><b>陽離子位置（佔有率）</b><span>${esc(s.site)}</span></div><div class="fact"><b>CN</b><span>${esc(s.cn)}</span></div><div class="fact"><b>a 的算法</b><span>${esc(CALC[s.calc]?.n||'—')}</span></div></div>${why.length?`<h3>推理順序</h3><ol>${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`:''}${s.trap?`<div class="warn">注意：${esc(s.trap)}</div>`:''}${s.custom?`<div class="row" style="margin-top:14px"><button class="btn" id="edB">編輯</button><button class="btn dng" id="delB">刪除</button><span class="err" id="delE"></span></div>`:''}`;
+ if(s.custom){$('edB').onclick=()=>openForm(s);let arm=0;$('delB').onclick=()=>{if(!arm){arm=1;$('delB').textContent='再按一次確認刪除';return}D.custom=D.custom.filter(x=>x.id!==s.id);delete D.notes[s.id];cur='nacl';location.hash='nacl';save('已刪除')}}
+ calcUI(s);
+ const ex=s.ex||{};const yrs=s.custom?Object.keys(ex):Y;
+ $('ex').innerHTML=yrs.length&&Object.keys(ex).length?`<thead><tr><th>來源</th><th>例子（a，Å）</th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${esc(y)}</td><td>${esc(ex[y]||'—')}</td></tr>`).join('')}</tbody>`:`<tbody><tr><td class="hint">還沒有例子：在下方「新增結構」可以自己加。</td></tr></tbody>`;
+ $('note').value=D.notes[s.id]||'';$('st').textContent='';}
+function calcUI(s){const C=CALC[s.calc]||CALC.none,d=s.def||{};
+ $('cdef').textContent=C.inp.length?`預設代入：${s.defN||'自訂數值'}`:'這一型不用算晶格常數。';
+ $('cin').innerHTML=C.inp.length?[...C.inp,['M','M (g/mol)'],['n','n（每晶胞化學式數）']].map(([k,l])=>`<div><label for="c_${k}">${l}</label><input id="c_${k}" type="number" step="0.01" inputmode="decimal" value="${k==='n'?(typeof s.n==='number'?s.n:''):(d[k]??'')}"></div>`).join(''):'';
+ const run=()=>{if(!C.inp.length){$('cout').innerHTML='';return}const v={};let ok=true;[...C.inp.map(x=>x[0]),'M','n'].forEach(k=>{v[k]=parseFloat($('c_'+k).value);if(!(v[k]>0)&&k!=='M'&&k!=='n')ok=false});
+  if(!ok){$('cout').innerHTML='<p class="err">請輸入大於 0 的半徑。</p>';return}
+  let h=C.a(v).map(([l,a])=>{const rho=v.M>0&&v.n>0?v.n*v.M/(0.6022*a**3):null;return`<div class="res"><span>${l}</span><b>${a.toFixed(2)} Å</b></div>`+(rho?`<div class="res"><span>理論密度 ρ</span><b>${rho.toFixed(2)} g/cm³</b></div>`:'')}).join('');
+  if(C.t){const t=C.t(v);h+=`<div class="res"><span>容忍因子 t</span><b>${t.toFixed(3)}</b></div><p class="hint" style="margin:0">${t>=.8&&t<=1?'0.8 ≤ t ≤ 1：會形成鈣鈦礦':t<.75?'t < 0.75：傾向 ilmenite':'不在一般鈣鈦礦範圍'}</p>`}
+  $('cout').innerHTML=h};
+ $('cin').querySelectorAll('input').forEach(i=>i.oninput=run);run()}
+/* viewer */
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0;
+const ro=new ResizeObserver(()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)});ro.observe(cv);
+let yaw=.65,pit=.42,drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pit];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+cv.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.01;pit=Math.max(-1.4,Math.min(1.4,drag[3]+(e.clientY-drag[1])*.01))}};
+cv.onpointerup=()=>{drag=null;cv.style.cursor='grab'};
+function mat(s){return s.hex?[[1,0,0],[-.5,S3/2,0],[0,0,1.633]]:[[1,0,0],[0,1,0],[0,0,1]]}
+const cart=(M,f)=>[0,1,2].map(i=>f[0]*M[0][i]+f[1]*M[1][i]+f[2]*M[2][i]);
+function expand(s){const r=s.rep||[1,1,1],o=[];s.atoms.forEach(a=>{for(let i=0;i<=r[0];i++)for(let j=0;j<=r[1];j++)for(let k=0;k<=r[2];k++){const p=[a[1]+i,a[2]+j,a[3]+k];if(p[0]<=r[0]+1e-6&&p[1]<=r[1]+1e-6&&p[2]<=r[2]+1e-6&&p.every(x=>x>=-1e-6))o.push([a[0],p])}});return o}
+let cache={};
+function geo(s){const key=s.id+(s===preview?'p':'');if(cache[key]&&s!==preview)return cache[key];const M=mat(s),r=s.rep||[1,1,1];const cs=[];for(const i of[0,r[0]])for(const j of[0,r[1]])for(const k of[0,r[2]])cs.push(cart(M,[i,j,k]));
+ const cen=[0,1,2].map(d=>cs.reduce((t,c)=>t+c[d],0)/8);const ext=Math.max(...cs.map(c=>Math.hypot(c[0]-cen[0],c[1]-cen[1],c[2]-cen[2])));
+ const E=[];const F=[[0,0,0],[r[0],0,0],[0,r[1],0],[0,0,r[2]]];for(const a of[0,1])for(const b of[0,1]){E.push([[0,a*r[1],b*r[2]],[r[0],a*r[1],b*r[2]]],[[a*r[0],0,b*r[2]],[a*r[0],r[1],b*r[2]]],[[a*r[0],b*r[1],0],[a*r[0],b*r[1],r[2]]])}
+ const g={M,cen,ext,E,A:expand(s),col:colors(s)};if(s!==preview)cache[key]=g;return g}
+function draw(){requestAnimationFrame(draw);if(!W)return;const s=preview||ALL().find(x=>x.id===cur)||B[0];const g=geo(s);
+ if($('tR').checked&&!drag&&!matchMedia('(prefers-reduced-motion: reduce)').matches)yaw+=.005;
+ const K=Math.min(W,H)*.46/g.ext,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+ const P=f=>{const c=cart(g.M,f);let x=c[0]-g.cen[0],y=c[1]-g.cen[1],z=c[2]-g.cen[2];[x,y]=[x*cy-y*sy,x*sy+y*cy];const z2=z*cp-y*sp,y2=z*sp+y*cp;const ff=3.4*g.ext/(3.4*g.ext+y2);return[W/2+x*K*ff,H/2-z2*K*ff,y2,ff]};
+ cx.clearRect(0,0,W,H);const cs=getComputedStyle(document.documentElement);const mute=getComputedStyle($('legend')).color||'#888';
+ cx.strokeStyle=mute;cx.lineWidth=1;g.E.forEach(e=>{const a=P(e[0]),b=P(e[1]);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()});
+ const sz=(s.sz||1)*Math.min(W,H)/420;const showE=$('tE').checked;
+ g.A.map(a=>[a,P(a[1])]).sort((u,v)=>v[1][2]-u[1][2]).forEach(([a,q])=>{cx.beginPath();if(a[0]==='空'){if(!showE)return;cx.setLineDash([3,3]);cx.strokeStyle=mute;cx.lineWidth=1.5;cx.arc(q[0],q[1],9*sz*q[3],0,7);cx.stroke();cx.setLineDash([]);return}
+  const c=g.col[a[0]]||'var(--c1)';cx.fillStyle=cs.getPropertyValue(c.slice(4,-1)).trim()||'#1D9E75';cx.arc(q[0],q[1],(AN.has(a[0])?15:10)*sz*q[3],0,7);cx.fill()});
+ if($('tC').checked)(s.contact||[]).forEach(([p1,p2])=>{const a=P(p1),b=P(p2);cx.strokeStyle='#E8A11A';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()})}
+requestAnimationFrame(draw);
+/* form */
+const num=t=>{t=t.trim();if(/^-?\d+(\.\d+)?\/\d+(\.\d+)?$/.test(t)){const[a,b]=t.split('/');return+a/+b}return+t};
+const atomsTxt=s=>s.atoms.map(a=>`${a[0]} ${[a[1],a[2],a[3]].map(v=>+v.toFixed(4)).join(' ')}`).join('\n');
+const conTxt=s=>(s.contact||[]).map(([a,b])=>[...a,...b].map(v=>+v.toFixed(4)).join(' ')).join('\n');
+function openForm(s){editing=s;const v=s||{name:'',pack:'',site:'',cn:'',n:'',calc:'edge',why:[],trap:'',ex:{},atoms:[],contact:[],hex:0};
+ $('formbox').innerHTML=`<form class="form" id="fm" novalidate><h2>${s?'編輯結構':'新增結構'}</h2><p class="hint">座標每行一個原子：「元素 x y z」（分率座標，可寫 1/4）。沒填的洞寫「空」。O、F、Cl、Br、I、S 會畫成陰離子顏色。</p>
+ <div class="fg"><div><label for="f_name">名稱 *</label><input id="f_name" value="${esc(v.name)}"></div><div><label for="f_tpl">以內建結構為範本（填入座標）</label><select id="f_tpl"><option value="">—</option>${B.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div>
+ <div><label for="f_pack">陰離子堆積</label><input id="f_pack" value="${esc(v.pack)}"></div><div><label for="f_site">陽離子位置（佔有率）</label><input id="f_site" value="${esc(v.site)}"></div>
+ <div><label for="f_cn">CN</label><input id="f_cn" value="${esc(v.cn)}"></div><div><label for="f_n">n（每晶胞化學式數）</label><input id="f_n" type="number" value="${esc(v.n)}"></div>
+ <div><label for="f_calc">a 的算法</label><select id="f_calc">${Object.entries(CALC).map(([k,c])=>`<option value="${k}"${k===v.calc?' selected':''}>${c.n}</option>`).join('')}</select></div>
+ <div><label for="f_hex">晶胞</label><select id="f_hex"><option value="0">立方</option><option value="1"${v.hex?' selected':''}>六方（HCP）</option></select></div></div>
+ <div class="fg" style="margin-top:12px"><div><label for="f_atoms">原子座標 *</label><textarea id="f_atoms" style="min-height:150px">${esc(atomsTxt(v))}</textarea></div>
+ <div><label for="f_con">接觸線（每行 6 個數：x1 y1 z1 x2 y2 z2）</label><textarea id="f_con" style="min-height:150px">${esc(conTxt(v))}</textarea></div></div>
+ <div class="fg" style="margin-top:12px"><div><label for="f_why">推理順序（每行一點）</label><textarea id="f_why" style="font-family:inherit;font-size:15px">${esc((v.why||[]).join('\n'))}</textarea></div>
+ <div><label for="f_ex">例子（每行「來源：例子」）</label><textarea id="f_ex" style="font-family:inherit;font-size:15px">${esc(Object.entries(v.ex||{}).map(([y,t])=>y+'：'+t).join('\n'))}</textarea></div></div>
+ <div style="margin-top:12px"><label for="f_trap" class="hint">注意事項</label><input id="f_trap" value="${esc(v.trap)}"></div>
+ <p class="err" id="ferr"></p><div class="row"><button class="btn" type="button" id="fPrev">預覽</button><button class="btn pri" type="submit">${s?'儲存修改':'加入圖鑑'}</button><button class="btn" type="button" id="fCan">取消</button></div></form>`;
+ $('f_tpl').onchange=e=>{const b=B.find(x=>x.id===e.target.value);if(!b)return;$('f_atoms').value=atomsTxt(b);$('f_con').value=conTxt(b);$('f_hex').value=b.hex?'1':'0';if(!$('f_pack').value)$('f_pack').value=b.pack;if(!$('f_site').value)$('f_site').value=b.site;if(!$('f_cn').value)$('f_cn').value=b.cn;$('f_calc').value=b.calc;if(!$('f_n').value&&typeof b.n==='number')$('f_n').value=b.n;build()};
+ $('fm').querySelectorAll('input,textarea,select').forEach(i=>i.addEventListener('input',()=>$('ferr').textContent=''));
+ $('fPrev').onclick=()=>{build()};$('fCan').onclick=()=>{$('formbox').innerHTML='';editing=null;preview=null};
+ $('fm').onsubmit=e=>{e.preventDefault();const o=build();if(!o)return;if(editing){Object.assign(D.custom.find(x=>x.id===editing.id),o,{id:editing.id})}else{o.id='u'+Date.now().toString(36);D.custom.push(o);cur=o.id}
+  $('formbox').innerHTML='';editing=null;preview=null;cache={};location.hash=cur;show();save('已加入圖鑑')};
+ $('fm').scrollIntoView({behavior:'smooth',block:'start'});$('f_name').focus()}
+function build(){const name=$('f_name').value.trim();if(!name){$('ferr').textContent='請輸入名稱。';return null}
+ const atoms=[];const bad=[];$('f_atoms').value.split('\n').forEach((l,i)=>{l=l.trim();if(!l)return;const p=l.split(/[\s,]+/);if(p.length<4){bad.push(i+1);return}const xyz=p.slice(1,4).map(num);if(xyz.some(isNaN)){bad.push(i+1);return}atoms.push([p[0],...xyz.map(m1)])});
+ if(bad.length){$('ferr').textContent=`原子座標第 ${bad.join('、')} 行格式不對，請寫成「元素 x y z」。`;return null}
+ if(!atoms.length){$('ferr').textContent='至少要有一個原子座標。';return null}
+ const contact=[];let cbad=0;$('f_con').value.split('\n').forEach(l=>{l=l.trim();if(!l)return;const v=l.split(/[\s,;]+/).map(num);if(v.length!==6||v.some(isNaN)){cbad=1;return}contact.push([v.slice(0,3),v.slice(3)])});
+ if(cbad){$('ferr').textContent='接觸線每行要 6 個數字。';return null}
+ const ex={};$('f_ex').value.split('\n').forEach(l=>{const m=l.split(/[：:]/);if(m.length>1&&m[0].trim())ex[m[0].trim()]=m.slice(1).join('：').trim()});
+ const nv=parseFloat($('f_n').value);
+ const o={name,custom:1,pack:$('f_pack').value.trim(),site:$('f_site').value.trim(),cn:$('f_cn').value.trim(),n:nv>0?nv:'—',calc:$('f_calc').value,hex:+$('f_hex').value,why:$('f_why').value.split('\n').map(x=>x.trim()).filter(Boolean),trap:$('f_trap').value.trim(),ex,atoms,contact,def:{}};
+ if(o.hex)o.rep=[2,2,1];preview=Object.assign({id:'preview'},o);return o}
+/* persistence */
+let art=null;
+function doc(){const css=document.getElementById('css').textContent,js=document.getElementById('main').textContent;
+ return '<!DOCTYPE html>\n<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晶體結構圖鑑</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">\n<style id="css">'+css+'</style></head><body><div id="app"></div><script id="data" type="application/json">'+JSON.stringify(D).replace(/</g,'\\u003c')+'<'+'/script><script id="main">'+js+'<'+'/script></body></html>'}
+async function save(msg){$('st').textContent='儲存中…';
+ if(art){try{await art.publish(doc());$('st').textContent=msg+'（已存進頁面）'}catch(e){const c=String(e&&(e.code||e.message)||e);$('st').textContent=/not_granted|not_writer/.test(c)?'你只有檢視權限，無法儲存。':/conflict/.test(c)?'頁面已被更新，請重新操作一次。':'儲存失敗，請再試一次。'}}
+ else{try{localStorage.setItem('crysbook',JSON.stringify(D));$('st').textContent=msg+'（只存在這個瀏覽器）'}catch(e){$('st').textContent='這裡無法儲存。'}}}
+$('saveNote').onclick=()=>{const t=$('note').value.trim();if(t)D.notes[cur]=t;else delete D.notes[cur];save('筆記已儲存')};
+['tE','tC'].forEach(id=>$(id).onchange=()=>{});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ALL().some(s=>s.id===h)){cur=h;show()}});
+if(window.claude&&claude.use)claude.use('artifact').then(a=>{art=a}).catch(()=>{});
+if(!(window.claude&&claude.use)){try{const l=JSON.parse(localStorage.getItem('crysbook')||'null');if(l&&!D.custom.length){D=Object.assign(D,l)}}catch(e){}}
+show();
+}
+</script></body></html>
